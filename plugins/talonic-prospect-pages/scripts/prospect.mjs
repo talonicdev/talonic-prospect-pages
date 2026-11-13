@@ -260,6 +260,10 @@ const commands = {
     const r = await call('GET', `/${slug}`)
     if (opts.json) return print(r)
     console.log(summary(r))
+    if (r.opens) {
+      console.log(`  opens: ${r.opens.count}`)
+      for (const o of r.opens.recent) console.log(`    ${o.at.slice(0, 16).replace('T', ' ')}  v${o.version}  ${[o.city, o.country].filter(Boolean).join(', ') || '?'}`)
+    }
     console.log('  log:')
     for (const l of r.log.slice(-10)) console.log(`    ${l.at.slice(0, 16).replace('T', ' ')}  ${l.by}  ${l.action}${l.version != null ? ` v${l.version}` : ''}${l.forced ? ' (forced)' : ''}`)
   },
